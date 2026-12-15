@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>grocery_store hero banner</title>
+<!--
+  Source for docs/hero-banner.png. Regenerate with:
+      python docs/render_banner.py
+  (renders this file at 1200x420 CSS px, 2x scale -> 2400x840 PNG)
+
+  Message: a grocery owner's interview becomes a normalised PostgreSQL
+  database: 13 tables, 13 foreign keys, test data and 5 test queries.
+  The right side is the real functional diagram from dbdiagram
+  (image/functional diagram.png), cropped in CSS to its core tables,
+  not a mock-up.
+
+  Colours: amber = the produce shelves of a grocery store (the accent),
+  tomato red = a second, softer glow, slate = the dark dbdiagram canvas.
+-->
+<style>
+  :root {
+    --ground: #0b0c10;
+    --ink: #e6e9ef;
+    --ink-soft: #a3acbb;
+    --line: #2d2f38;
+    --amber: #f59e0b;
+    --amber-bright: #fbbf4a;
+    --amber-soft: #fde3a7;
+    --tomato: #ef5a3c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 420px; }
+  body {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(640px 420px at 82% 44%, rgba(245,158,11,.22) 0%, rgba(245,158,11,0) 66%),
+      radial-gradient(460px 300px at 100% 100%, rgba(239,90,60,.16) 0%, rgba(239,90,60,0) 70%),
+      radial-gradient(520px 360px at 4% 8%, rgba(253,227,167,.06) 0%, rgba(253,227,167,0) 70%),
+      linear-gradient(135deg, #07080b 0%, #0b0c10 55%, #13110d 100%);
+  }
+  .banner {
+    width: 1200px; height: 420px; position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 560px 1fr; align-items: center;
+    padding-left: 60px;
+  }
+  /* faint table grid, rows and columns like a table in the diagram */
+  .banner::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(230,233,239,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(230,233,239,.06) 1px, transparent 1px);
+    background-size: 96px 24px;
+    mask-image: linear-gradient(100deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 48%);
+    -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 48%);
+  }
+  .copy { position: relative; z-index: 2; max-width: 520px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--amber-bright);
+    background: rgba(245,158,11,.12);
+    border: 1px solid rgba(251,191,74,.42);
+    border-radius: 999px; padding: 7px 15px 7px 11px; margin-bottom: 18px;
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber-bright); box-shadow: 0 0 9px var(--amber-bright); }
+  h1 {
+    font-weight: 800; font-size: 58px; line-height: 1.0; letter-spacing: -1.6px;
+    color: #f5f7fb;
+  }
+  h1 span { color: var(--amber-bright); }
+  .tagline { margin-top: 14px; font-size: 24px; line-height: 1.25; font-weight: 500; color: var(--ink); letter-spacing: -.2px; text-wrap: balance; }
+  .tagline em { font-style: normal; color: var(--amber-soft); }
+  .sub { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--ink-soft); max-width: 470px; }
+  .sub code {
+    font-family: "JetBrains Mono", Consolas, monospace; font-size: 14px; color: var(--amber-soft);
+    background: rgba(245,158,11,.14); padding: 1px 5px; border-radius: 4px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+  .chip {
+    font-family: "JetBrains Mono", Consolas, monospace; font-size: 12.5px; color: var(--ink);
+    border: 1px solid var(--line); background: rgba(22,23,29,.85);
+    border-radius: 6px; padding: 5px 9px;
+  }
+  .chip b { color: var(--amber-bright); font-weight: 600; }
+
+  .stage { position: relative; height: 420px; perspective: 1500px; z-index: 1; }
+  .page {
+    position: absolute; left: 40px; top: 30px; width: 660px; height: 470px;
+    transform: rotateY(-17deg) rotateX(5deg) rotateZ(-1deg);
+    transform-origin: 0% 50%;
+    border-radius: 8px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.10);
+    box-shadow: 0 40px 90px rgba(0,0,0,.7), 0 0 70px rgba(245,158,11,.22);
+    mask-image: linear-gradient(180deg, #000 70%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, rgba(0,0,0,0) 100%);
+  }
+  /* crop to the core of the diagram (products, orders, order_items, ...) at 0.6x */
+  .page img { position: absolute; display: block; width: 969px; left: -246px; top: -26px; }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <div class="copy">
+      <div class="eyebrow"><span class="dot"></span>Practice project &middot; database design</div>
+      <h1>Grocery store <span>database</span></h1>
+      <p class="tagline">From the owner's interview to a <em>PostgreSQL schema</em>.</p>
+      <p class="sub">Six entities become tables in third normal form, with keys, defaults and comments. A DDL script builds them, test data fills them, test queries check them.</p>
+      <div class="chips">
+        <span class="chip"><b>13</b> tables</span>
+        <span class="chip"><b>13</b> foreign keys</span>
+        <span class="chip"><b>5</b> test queries</span>
+        <span class="chip"><b>PostgreSQL</b></span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="page"><img src="../image/functional%20diagram.png" alt=""></div>
+    </div>
+  </div>
+</body>
+</html>
