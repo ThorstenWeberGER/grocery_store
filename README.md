@@ -1,9 +1,6 @@
-# Practice project for transactional databases
+![Grocery store database: from the owner's interview to a PostgreSQL schema. Six entities become 13 tables in third normal form with 13 foreign keys, built by a DDL script, filled with test data and checked by 5 test queries. The right side shows the real functional diagram from dbdiagram](docs/hero-banner.png)
 
-<p align="left">
-  <img src="image/grocery_store_man%20with%20notebook.jpg" alt="man with notebook in grocery store" width="30%">
-  <br>Picture generated with ChatGPT
-</p>
+# Practice project for transactional databases
 
 This project shows how to set up a transactional database: a PostgreSQL database for a local grocery store, from the owner's requirements to a tested SQL script. I first expected two or three tables. Normalizing the database and planning for later sales analysis required more, such as a *product history* table.
 
