@@ -8,7 +8,7 @@ The **contents** are:
 - [background](https://github.com/ThorstenWeberGER/grocery_store/blob/main/README.md#background) of project and customer [requirements](https://github.com/ThorstenWeberGER/grocery_store/blob/main/README.md#customer-requirements)
 - functional model: [guidelines](https://github.com/ThorstenWeberGER/grocery_store/blob/main/README.md#guidelines-for-functional-design) and [functional diagram](https://github.com/ThorstenWeberGER/grocery_store/blob/main/README.md#functional-diagram)
 - [physical model](https://github.com/ThorstenWeberGER/grocery_store/blob/main/README.md#guideline-for-physical-model) and SQL [DDL script](code/grocery_store_ddl.sql)
-- [testing](https://github.com/ThorstenWeberGER/grocery_store#test-phase): populate with [test data](code/grocery_store_testdata.sql) and run [test queries](code/grocery_store_testqueries.sql)
+- [testing](https://github.com/ThorstenWeberGER/grocery_store#test-phase): populate with [test data](code/grocery_store_testdata.sql) and run [test queries](code/grocery_store_testscript.sql)
 - [final thoughts](https://github.com/ThorstenWeberGER/grocery_store#final-comments)
 
 ## Scope of project
@@ -43,7 +43,7 @@ The next steps transform entities into tables and attributes into columns, and d
 Some **exemplary thoughts** for the functional design were:
 - *primary keys*: generate surrogate primary keys
 - *atomic values*: split some attributes into multiple columns, for example store the name attribute as firstname and lastname
-- *normalization*: transform entities into third normal form, eventually adding tables for product categories and employee roles
+- *normalization*: transform entities into third normal form; in this project, that added tables for product categories and employee roles
 - *constraints*: choose correct data types, key constraints, default values where applicable and not null constraints
 - *historic values*: add a separate table with no relationships to store historic price and product information, separate from the operative products table, which holds only current data
 
@@ -73,11 +73,11 @@ Besides good visualization, *dbdiagram* makes it easy to turn the model into usa
 
 ## Test phase
 
-First, we populate the tables with test data. SQL DDL script here.
+First, we populate the tables with test data.
 
-I used ChatGPT to create the test data. See [script](code/grocery_store_test_data.sql) here. It needed some debugging, but generally this is a great option to fill the tables.
+I used ChatGPT to create the test data. See [script](code/grocery_store_testdata.sql) here. It needed some debugging, but generally this is a great option to fill the tables.
 
-Second, I created simple to complex queries that test the capabilities and constraints of the database. SQL query [script](code/grocery_store_test_queries.sql) here.
+Second, I created simple to complex queries that test the capabilities and constraints of the database. SQL query [script](code/grocery_store_testscript.sql) here.
 
 ## Final comments
 
